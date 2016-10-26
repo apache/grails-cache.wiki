@@ -14,10 +14,14 @@ class DemoService {
         42
     }
 
-
     @Cacheable(value='demo', key='#argTwo')
     def methodTwo(String argOne, String argTwo) {
         2112
+    }
+
+    @Cacheable(value = 'basic', condition='#x < 10')
+    def multiply(int x, int y) {
+        x * y
     }
 }
 ```
@@ -35,19 +39,18 @@ public class DemoService {
     )
     private CacheManager grailsCacheManager;
 
-      @Cacheable({"demo"})
+    @Cacheable({"demo"})
     public Object methodOne() {
-        if(DefaultTypeTransformation.booleanUnbox(this.grailsCacheManager)) {
-            Cache $_cache_cacheVariable = this.grailsCacheManager.getCache("demo");
+        if(this.grailsCacheManager != null) {
             LinkedHashMap $$__map = new LinkedHashMap();
+            Cache $_cache_cacheVariable = this.grailsCacheManager.getCache("demo");
             Object $_cache_cacheKey = this.customCacheKeyGenerator.generate("com.demo.DemoService", "methodOne", this.hashCode(), $$__map, (String)null);
             ValueWrapper $_cache_valueWrapper = $_cache_cacheVariable.get($_cache_cacheKey);
-            if(DefaultTypeTransformation.booleanUnbox($_cache_valueWrapper)) {
+            if($_cache_valueWrapper != null) {
                 return $_cache_valueWrapper.get();
             } else {
                 Object $_cache_originalMethodReturnValue = this.$$_cache_methodOne();
                 $_cache_cacheVariable.put($_cache_cacheKey, $_cache_originalMethodReturnValue);
-                Object var10000 = null;
                 return $_cache_originalMethodReturnValue;
             }
         } else {
@@ -60,23 +63,51 @@ public class DemoService {
         value = {"demo"}
     )
     public Object methodTwo(String argOne, String argTwo) {
-        if(DefaultTypeTransformation.booleanUnbox(this.grailsCacheManager)) {
-            Cache $_cache_cacheVariable = this.grailsCacheManager.getCache("demo");
+        if(this.grailsCacheManager != null) {
             LinkedHashMap $$__map = new LinkedHashMap();
             $$__map.put("argOne", argOne);
             $$__map.put("argTwo", argTwo);
+            Cache $_cache_cacheVariable = this.grailsCacheManager.getCache("demo");
             Object $_cache_cacheKey = this.customCacheKeyGenerator.generate("com.demo.DemoService", "methodTwo", this.hashCode(), $$__map, (String)"#argTwo");
             ValueWrapper $_cache_valueWrapper = $_cache_cacheVariable.get($_cache_cacheKey);
-            if(DefaultTypeTransformation.booleanUnbox($_cache_valueWrapper)) {
+            if($_cache_valueWrapper != null) {
                 return $_cache_valueWrapper.get();
             } else {
                 Object $_cache_originalMethodReturnValue = this.$$_cache_methodTwo(argOne, argTwo);
                 $_cache_cacheVariable.put($_cache_cacheKey, $_cache_originalMethodReturnValue);
-                Object var10000 = null;
                 return $_cache_originalMethodReturnValue;
             }
         } else {
             return this.$$_cache_methodTwo(argOne, argTwo);
+        }
+    }
+
+    @Cacheable(
+        condition = "#x < 10",
+        value = {"basic"}
+    )
+    public Object multiply(int x, int y) {
+        if(this.grailsCacheManager != null) {
+            LinkedHashMap $$__map = new LinkedHashMap();
+            $$__map.put("x", Integer.valueOf(x));
+            $$__map.put("y", Integer.valueOf(y));
+            Cache $_cache_cacheVariable = this.grailsCacheManager.getCache("basic");
+            if(DefaultTypeTransformation.booleanUnbox(ScriptBytecodeAdapter.invokeStaticMethodN(DemoService.class, CacheConditionUtils.class, "shouldCache", new Object[]{this, $$__map, "#x < 10"}))) {
+                Object $_cache_cacheKey = this.customCacheKeyGenerator.generate("com.demo.DemoService", "multiply", this.hashCode(), $$__map, (String)null);
+                ValueWrapper $_cache_valueWrapper = $_cache_cacheVariable.get($_cache_cacheKey);
+                if($_cache_valueWrapper != null) {
+                    return $_cache_valueWrapper.get();
+                } else {
+                    Object $_cache_originalMethodReturnValue = this.$$_cache_multiply(x, y);
+                    $_cache_cacheVariable.put($_cache_cacheKey, $_cache_originalMethodReturnValue);
+                    Object var10000 = null;
+                    return $_cache_originalMethodReturnValue;
+                }
+            } else {
+                return this.$$_cache_multiply(x, y);
+            }
+        } else {
+            return this.$$_cache_multiply(x, y);
         }
     }
 
@@ -86,6 +117,10 @@ public class DemoService {
 
     protected Object $$_cache_methodTwo(String argOne, String argTwo) {
         return Integer.valueOf(2112);
+    }
+
+    protected Object $$_cache_multiply(int x, int y) {
+        return Integer.valueOf(x * y);
     }
 
     public GrailsCacheKeyGenerator getCustomCacheKeyGenerator() {
