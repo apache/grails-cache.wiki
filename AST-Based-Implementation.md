@@ -100,7 +100,6 @@ public class DemoService {
                 } else {
                     Object $_cache_originalMethodReturnValue = this.$$_cache_multiply(x, y);
                     $_cache_cacheVariable.put($_cache_cacheKey, $_cache_originalMethodReturnValue);
-                    Object var10000 = null;
                     return $_cache_originalMethodReturnValue;
                 }
             } else {
