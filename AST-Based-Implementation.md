@@ -42,19 +42,19 @@ public class DemoService {
     @Cacheable({"demo"})
     public Object methodOne() {
         if(this.grailsCacheManager != null) {
-            LinkedHashMap $$__map = new LinkedHashMap();
+            LinkedHashMap $_method_parameter_map = new LinkedHashMap();
             Cache $_cache_cacheVariable = this.grailsCacheManager.getCache("demo");
-            Object $_cache_cacheKey = this.customCacheKeyGenerator.generate("com.demo.DemoService", "methodOne", this.hashCode(), $$__map, (String)null);
+            Object $_cache_cacheKey = this.customCacheKeyGenerator.generate("com.demo.DemoService", "methodOne", this.hashCode(), $_method_parameter_map, (String)null);
             ValueWrapper $_cache_valueWrapper = $_cache_cacheVariable.get($_cache_cacheKey);
             if($_cache_valueWrapper != null) {
                 return $_cache_valueWrapper.get();
             } else {
-                Object $_cache_originalMethodReturnValue = this.$$_cache_methodOne();
+                Object $_cache_originalMethodReturnValue = this.$_cache_methodOne();
                 $_cache_cacheVariable.put($_cache_cacheKey, $_cache_originalMethodReturnValue);
                 return $_cache_originalMethodReturnValue;
             }
         } else {
-            return this.$$_cache_methodOne();
+            return this.$_cache_methodOne();
         }
     }
 
@@ -64,21 +64,21 @@ public class DemoService {
     )
     public Object methodTwo(String argOne, String argTwo) {
         if(this.grailsCacheManager != null) {
-            LinkedHashMap $$__map = new LinkedHashMap();
-            $$__map.put("argOne", argOne);
-            $$__map.put("argTwo", argTwo);
+            LinkedHashMap $_method_parameter_map = new LinkedHashMap();
+            $_method_parameter_map.put("argOne", argOne);
+            $_method_parameter_map.put("argTwo", argTwo);
             Cache $_cache_cacheVariable = this.grailsCacheManager.getCache("demo");
-            Object $_cache_cacheKey = this.customCacheKeyGenerator.generate("com.demo.DemoService", "methodTwo", this.hashCode(), $$__map, (String)"#argTwo");
+            Object $_cache_cacheKey = this.customCacheKeyGenerator.generate("com.demo.DemoService", "methodTwo", this.hashCode(), $_method_parameter_map, (String)"#argTwo");
             ValueWrapper $_cache_valueWrapper = $_cache_cacheVariable.get($_cache_cacheKey);
             if($_cache_valueWrapper != null) {
                 return $_cache_valueWrapper.get();
             } else {
-                Object $_cache_originalMethodReturnValue = this.$$_cache_methodTwo(argOne, argTwo);
+                Object $_cache_originalMethodReturnValue = this.$_cache_methodTwo(argOne, argTwo);
                 $_cache_cacheVariable.put($_cache_cacheKey, $_cache_originalMethodReturnValue);
                 return $_cache_originalMethodReturnValue;
             }
         } else {
-            return this.$$_cache_methodTwo(argOne, argTwo);
+            return this.$_cache_methodTwo(argOne, argTwo);
         }
     }
 
@@ -88,25 +88,25 @@ public class DemoService {
     )
     public Object multiply(int x, int y) {
         if(this.grailsCacheManager != null) {
-            LinkedHashMap $$__map = new LinkedHashMap();
-            $$__map.put("x", Integer.valueOf(x));
-            $$__map.put("y", Integer.valueOf(y));
+            LinkedHashMap $_method_parameter_map = new LinkedHashMap();
+            $_method_parameter_map.put("x", Integer.valueOf(x));
+            $_method_parameter_map.put("y", Integer.valueOf(y));
             Cache $_cache_cacheVariable = this.grailsCacheManager.getCache("basic");
-            if(DefaultTypeTransformation.booleanUnbox(ScriptBytecodeAdapter.invokeStaticMethodN(DemoService.class, CacheConditionUtils.class, "shouldCache", new Object[]{this, $$__map, "#x < 10"}))) {
-                Object $_cache_cacheKey = this.customCacheKeyGenerator.generate("com.demo.DemoService", "multiply", this.hashCode(), $$__map, (String)null);
+            if(DefaultTypeTransformation.booleanUnbox(ScriptBytecodeAdapter.invokeStaticMethodN(DemoService.class, CacheConditionUtils.class, "shouldCache", new Object[]{this, $_method_parameter_map, "#x < 10"}))) {
+                Object $_cache_cacheKey = this.customCacheKeyGenerator.generate("com.demo.DemoService", "multiply", this.hashCode(), $_method_parameter_map, (String)null);
                 ValueWrapper $_cache_valueWrapper = $_cache_cacheVariable.get($_cache_cacheKey);
                 if($_cache_valueWrapper != null) {
                     return $_cache_valueWrapper.get();
                 } else {
-                    Object $_cache_originalMethodReturnValue = this.$$_cache_multiply(x, y);
+                    Object $_cache_originalMethodReturnValue = this.$_cache_multiply(x, y);
                     $_cache_cacheVariable.put($_cache_cacheKey, $_cache_originalMethodReturnValue);
                     return $_cache_originalMethodReturnValue;
                 }
             } else {
-                return this.$$_cache_multiply(x, y);
+                return this.$_cache_multiply(x, y);
             }
         } else {
-            return this.$$_cache_multiply(x, y);
+            return this.$_cache_multiply(x, y);
         }
     }
 
