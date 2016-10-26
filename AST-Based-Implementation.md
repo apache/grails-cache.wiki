@@ -110,15 +110,15 @@ public class DemoService {
         }
     }
 
-    protected Object $$_cache_methodOne() {
+    protected Object $_cache_methodOne() {
         return Integer.valueOf(42);
     }
 
-    protected Object $$_cache_methodTwo(String argOne, String argTwo) {
+    protected Object $_cache_methodTwo(String argOne, String argTwo) {
         return Integer.valueOf(2112);
     }
 
-    protected Object $$_cache_multiply(int x, int y) {
+    protected Object $_cache_multiply(int x, int y) {
         return Integer.valueOf(x * y);
     }
 
